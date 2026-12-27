@@ -1,0 +1,6 @@
+name = "tailprefix_cr"
+version = "0.1.0"
+defaultTargets = ["TailPrefix"]
+
+[[lean_lib]]
+name = "TailPrefix"

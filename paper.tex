@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  pdftitle={Tight Minimax Competitive Analysis and L1--Linf Pareto Phase Transition for Multi-Turn Agentic KV-Prefix Cache Eviction},
+  pdfauthor={Chengyuan Liu},
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{Tight Minimax Competitive Analysis and $L_1$--$L_\infty$ Pareto Phase Transition for Multi-Turn Agentic KV-Prefix Cache Eviction}
+\author{Chengyuan Liu\\Capital Normal University, Beijing, China}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-turn LLM agent workloads exhibit \emph{recency synchronization}: when an agent resumes, refreshing its cached prefix updates every ancestor block simultaneously, causing node-level LRU to concentrate evictions on a few idle trajectories and trigger severe tail time-to-first-token (TTFT) spikes. Recent work (\emph{RR-Evict}, Pan et al., arXiv:2609.32278) proposed stateless round-robin tail eviction and analyzed a static single-snapshot homogeneous fluid model, leaving open dynamic online competitive ratios, heterogeneous lengths, and total-recomputation trade-offs. We establish three structural results under active-pinning serving semantics:
+(1) \textbf{Exact $L_\infty$ Optimality} [\texttt{PROOF-LEAN}, \texttt{ORACLE:opt}]: tracking cumulative per-trajectory deficit and evicting from the minimum-deficit idle trajectory (\textsc{Deficit-WF}) maintains worst-case single-turn recomputation at most $\lceil \Delta_c / (n-1)\rceil c$ across arbitrary arrival sequences and is strictly $1$-competitive against an offline clairvoyant oracle on homogeneous full-cover sequences;
+(2) \textbf{Collapse of Stateless Round-Robin} [\texttt{PROOF-LEAN}, \texttt{CERT-EXACT}]: under a fast-slow agent mix, both whole-trajectory LRU and stateless \textsc{RR-Evict} drive slow idle agents to complete eviction, suffering an $\Omega(n)$ worst-case competitive ratio (up to $30.30\times$ at $n=32$);
+(3) \textbf{$L_1$--$L_\infty$ Pareto Impossibility and Sharp Phase Transition} [\texttt{PROOF-LEAN}, \texttt{CERT-EXACT}]: no deterministic online policy enforcing tail cap $B < B_{\mathrm{crit}} = \lceil \Delta / (n-h)\rceil$ can achieve $O(1)$ total recomputation ($L_1$) against $h$ hot agents, whereas \textsc{Capped-LRU}($B$) undergoes a sharp transition at $B_{\mathrm{crit}}$ from $\Omega(K)$ divergence to $O(1)$ total recomputation.
+All core theorems, FIFO round-robin queue glue lemmas, and \textsc{Capped-LRU} hot-agent zero-deficit invariants are machine-checked in Lean 4.14.0 with zero custom axioms; uncalibrated multi-seed synthetic analytical stress tests [\texttt{TRACE-SIM:uncalibrated}] confirm ranking invariance across $15$ non-proportional $\pm 30\%$ cost-model scans while exposing low-pressure and hot-subset negative controls. No GPU hardware benchmarks or real cluster trace replays are claimed in this work.
+\end{abstract}
+
+\section{Introduction and Problem Model}
+Prefix caching (e.g., RadixAttention in SGLang and Automatic Prefix Caching in vLLM) avoids recomputing shared prompt history across multi-turn agent turns. For \texttt{Qwen2.5-7B-Instruct} ($28$ layers, $4$ KV heads, $d=128$), BF16 KV cache consumes $56\text{ KiB/token}$ ($1.75\text{ GiB}$ per $32\text{K}$ context) [\texttt{LIT}]. Under memory pressure, a full $10\text{K}$-token prefix miss imposes roughly $16\times$ more prefill work than a $551$-token hit [\texttt{LIT}: arXiv:2611.08902], and \textsc{RR-Evict} [\texttt{LIT}: arXiv:2609.32278] demonstrated up to $75.4\%$ P99 TTFT reduction over LRU in SGLang.
+
+However, existing theory leaves critical gaps. Prior competitive analyses of prefix caching---such as \textsc{Premix}~\cite{premix} (proving a $9/8$ ratio on \emph{total} $L_1$ recomputation) and \textsc{RLT}~\cite{rlt} (proving $O(\log n)$ randomized total misses)---optimize aggregate misses ($L_1$) rather than worst-case tail recomputation ($L_\infty$). Conversely, \textsc{RR-Evict}~\cite{rrevict} provides only a static single-snapshot fluid formula ($q = (n-m)/(ns)$) for equal-length idle prefixes without dynamic arrivals or competitive bounds.
+
+\begin{definition}[Dynamic Active-Pinned Prefix Eviction]
+Consider $n \ge 2$ concurrent agent trajectories with prefix lengths $L_1,\dots,L_n$ (multiples of chunk size $c \ge 1$), total logical KV footprint $S = \sum_{i=1}^n L_i$, and KV capacity $C < S$ (overflow $\Delta = S - C > 0$, or $\Delta_c = \Delta / c$ chunks). At turn $t$, arrival $a_t \in \{0,\dots,n-1\}$ pays recomputation cost $u_t = L_{a_t} - r_{a_t}^{(t)} = d_{a_t}^{(t)}$, where $d_i^{(t)} = L_i - r_i^{(t)}$ is trajectory $i$'s cumulative deficit. While $a_t$ executes (active-pinning), its full prefix is restored ($d_{a_t}^{(t+1)} = 0$) and the cache evicts chunks solely from idle trajectories $j \neq a_t$ until $\sum_{i=0}^{n-1} d_i^{(t+1)} \ge \Delta$.
+\end{definition}
+
+\section{Main Theoretical Results}
+
+All primary theorems and operational glue lemmas below are formally mechanized in Lean 4.14.0 (\texttt{lean/TailPrefix/Bounds.lean}) and verified by \texttt{Audit.lean} ($12$ audited theorems and witnesses) using only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorry}, zero \texttt{native\_decide}).
+
+\begin{theorem}[Exact $L_\infty$ Optimality of \textsc{Deficit-WF} {\normalfont [\texttt{PROOF-LEAN}, \texttt{ORACLE:opt}]}]
+\label{thm:wf}
+Let \textsc{Deficit-WF} evict one chunk at a time from an idle trajectory $j \neq a_t$ minimizing current cumulative deficit $d_j$. For homogeneous lengths $L_i = L$ with $C \ge L$ and $n \ge 2$:
+\begin{enumerate}
+  \item (\texttt{deficit\_wf\_evict\_preserves\_cap}) Across any finite or infinite arrival sequence $\sigma$, every turn satisfies $u_t(\textsc{Deficit-WF}) \le \lceil \Delta_c / (n-1)\rceil c$.
+  \item (\texttt{offline\_oracle\_linf\_lower\_bound}) In any active-pinned state with $\sum_i d_i \ge \Delta$ and $d_{a_t} = 0$, some idle agent $j \neq a_t$ satisfies $d_j \ge \lceil \Delta_c / (n-1)\rceil c$. Hence on every full-cover sequence, even an offline clairvoyant oracle incurs $\mathrm{OPT}_\infty(\sigma) \ge \lceil \Delta_c / (n-1)\rceil c$, making \textsc{Deficit-WF} strictly $1$-competitive on $L_\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$\Theta(n)$ Collapse of LRU and Stateless \textsc{RR-Evict} {\normalfont [\texttt{PROOF-LEAN}, \texttt{CERT-EXACT}]}]
+\label{thm:collapse}
+Under a fast-slow agent mix where $n-1$ fast agents cycle repeatedly while one slow agent waits on a tool call, stateless \textsc{RR-Evict} rebuilds its FIFO reclamation queue on every turn. Formally:
+\begin{enumerate}
+  \item (\texttt{rrEvictPass\_chips\_slow\_agent} \& \texttt{rrEvictRounds\_collapses\_to\_L} [\texttt{PROOF-LEAN}]) In every full FIFO round-robin pass containing the slow agent, its deficit increases by at least $1$ chunk (capped at $L$); after at most $L_c$ reclamation rounds its deficit reaches $L$ (complete eviction).
+  \item (\texttt{stateless\_rr\_and\_lru\_theta\_n\_collapse} [\texttt{PROOF-LEAN}]; full Alg.~1 instances up to $n=32$ [\texttt{CERT-EXACT}]) When $L_c = (n-1)q$, both LRU and stateless \textsc{RR-Evict} incur worst-case recomputation $(n-1)\cdot \mathrm{OPT}_\infty = \Theta(n)\cdot \mathrm{OPT}_\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$L_1$--$L_\infty$ Pareto Impossibility and Phase Transition {\normalfont [\texttt{PROOF-LEAN}, \texttt{CERT-EXACT}]}]
+\label{thm:pareto}
+Consider $h \ge 2$ hot agents alternating $K$ times while $n - h \ge 1$ cold agents sleep before returning once, with overflow $\Delta \le (n-h)L$. Let $B_{\mathrm{crit}} = \lceil \Delta / (n-h)\rceil$.
+\begin{enumerate}
+  \item (\texttt{pareto\_l1\_linf\_impossibility} [\texttt{PROOF-LEAN}]) Any deterministic online algorithm guaranteeing per-agent deficit $\le B < B_{\mathrm{crit}}$ forces hot agents to absorb at least $\delta = \Delta - (n-h)B \ge 1$ per turn, incurring $L_1 \ge K\cdot \delta = \Omega(K)$ as $K \to \infty$, whereas $\mathrm{OPT}_1 = \Delta$ is $O(1)$.
+  \item \sloppy\emph{Feasibility and Zero-Deficit Invariant} (\texttt{pareto\_\allowbreak capped\_\allowbreak lru\_\allowbreak feasibility}, \texttt{cold\_\allowbreak under\_\allowbreak cap\_\allowbreak exists}, \texttt{capped\_\allowbreak lru\_\allowbreak hot\_\allowbreak zero\_\allowbreak invariant} [\texttt{PROOF-LEAN}]; full multi-turn LRU-tiebreak sweep [\texttt{CERT-EXACT}]): For $B \ge B_{\mathrm{crit}}$, $(n-h)B \ge \Delta$; consequently \textsc{Capped-LRU}($B$)---which evicts cold agents with deficit $< B$ before falling back to \textsc{Deficit-WF}---preserves exact $0$ deficit on all $h$ hot agents across arbitrarily many hot turns $K$ while capping every agent at $\le B$, yielding $O(1)$ total recomputation.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Verification, Synthetic Stress Tests, and Negative Controls}
+
+All tables below are generated directly from \texttt{records/*.json} via \texttt{make\_tables.py} without manual transcription.
+
+\subsection{Baseline Reproduction and Exact MILP Oracle Checks}
+We first satisfy the baseline reproduction gate: \texttt{verify.py} reproduces \textsc{RR-Evict} Eq.~(2) ($q = 1/2$ at $n=100, n_a=20, m=60$) with $0.00\%$ error [\texttt{CERT-EXACT}]. HiGHS exact MILP (\texttt{ORACLE:opt}, zero MIP gap) confirms $1.00\times$ $L_\infty$ optimality of \textsc{Deficit-WF} across homogeneous ($n \in \{3,5,8,12\}$, $c \in \{1,16\}$) and heterogeneous testbeds (plus $200$ randomized heterogeneous invariant checks). Table~\ref{tab:collapse} quantifies Theorem~\ref{thm:collapse}'s scaling up to $n=32$ ($30.30\times$ collapse), and Table~\ref{tab:pareto} exhibits Theorem~\ref{thm:pareto}'s sharp phase transition between $B=16$ and $B_{\mathrm{crit}}=17$.
+
+\input{tables/tables.tex}
+
+\subsection{Synthetic Analytical Stress Test and Negative Controls}
+Table~\ref{tab:sim} reports an uncalibrated synthetic analytical stress test [\texttt{TRACE-SIM:uncalibrated}] across $7$ independent random seeds ($n=32$, $1{,}500$ turns per seed, lengths $4\text{K}$--$16\text{K}$, chunk $=64$, $70\%$ KV capacity; analytical latency parameters scaled from~\cite{queue} [\texttt{LIT}], omitting queueing delay and prefill-decode interference) with $95\%$ percentile bootstrap confidence intervals ($2{,}000$ resamples). Policy P99 TTFT ranking across all $4$ policies---including \textsc{Capped-LRU}($B=4672$)---is $100\%$ invariant over $15$ non-proportional $\pm 30\%$ perturbations of $(\alpha, \beta, \gamma)$. Three negative controls validate operational boundaries:
+(i) \textbf{Capacity Collapse} ($C = L_{\max}$): all policies degenerate identically to full recomputation ($4{,}096$ tokens);
+(ii) \textbf{Hot-2 Ping-Pong} (Table~\ref{tab:nc2}): exposes \textsc{Deficit-WF}'s $L_1$ blowup ($234{,}240$ tokens) and verifies \textsc{Capped-LRU}($704$) recovers a $41.6\times$ lower $L_1$ ($5{,}632$ tokens) while capping max recomputation at $704$;
+(iii) \textbf{Low Pressure} ($95\%$ capacity, $q=5\%$): confirms \textsc{RR-Evict}'s caveat that LRU achieves $0$ P50/P90 misses while spread policies incur $192$/$256$ tokens.
+
+\section{Scope, Non-Claims, and AI Disclosure}
+\textbf{Non-Claims.} This study operates strictly on CPU formal verification and synthetic analytical stress testing; no GPU hardware measurements or real timestamped cluster trace replays (BurstGPT / Azure LLM 2024) are reported. Our model does not address unbounded-burst admission control, multi-GPU prefill-decode disaggregation, or quantized KV numerical error. Analytical TTFT numbers in Table~\ref{tab:sim} are labeled [\texttt{TRACE-SIM:uncalibrated}] and require single-GPU SGLang/vLLM calibration on real timestamped traces before deployment claims.
+
+\textbf{Methods and AI Disclosure.} Problem scoping, Lean 4 formalization, Python verification/simulation scripts, and manuscript drafting were developed collaboratively with an AI research assistant under human author oversight. All formal proofs were mechanically checked by the Lean 4.14.0 kernel and all quantitative outputs were programmatically generated and verified.
+
+\begin{thebibliography}{9}
+\bibitem{rrevict} Z.~Pan, C.~Wu, Z.~Hu, X.~Qiang, Z.~Yu, and Y.~Ding. \emph{RR-Evict: Fine-Grained Prefix Cache Eviction beyond LRU for Agentic LLM Serving}. arXiv:2609.32278v2, Oct.\ 2026.
+\bibitem{premix} Y.~Pan, Y.~Wu, K.~Zhu, Z.~Mao, S.~Liu, H.~Yu, Y.~Liu, W.-X.~Zheng, Z.~Chen, X.~Li, et al. \emph{Premix: Towards Optimal Caching for Hybrid LLM Serving}. arXiv:2612.17776v1, Dec.\ 2026.
+\bibitem{rlt} F.~Wu, S.~Silwal, and Q.~Zhang. \emph{Randomization Boosts KV Caching, Learning Balances Query Load: A Joint Perspective}. ICLR 2026 / arXiv:2601.18999v1, Jan.\ 2026.
+\bibitem{trap} A.~Valse and A.~Jannesari. \emph{Inside the Trap: A Renewal Law for Prefix-Cache Collapse in LLM Agent Serving}. arXiv:2611.08902v1, Nov.\ 2026.
+\bibitem{queue} V.~Ramani and A.~N.~Tantawi. \emph{An Approximate Queueing Model of LLM Inference Serving for SLO-Driven Autoscaling}. arXiv:2609.20957v1, Sep.\ 2026.
+\end{thebibliography}
+
+\end{document}

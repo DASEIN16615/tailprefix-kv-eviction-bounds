@@ -1,0 +1,310 @@
+{
+  "metadata": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "seed": 20261226,
+    "date": "2026-12-26"
+  },
+  "baseline_reproduction": {
+    "gate": "Baseline Reproduction (RR-Evict arXiv:2609.32278 Eq. 2)",
+    "status": "PASSED (0.00% error <= 15% threshold)",
+    "expected_q": "1/2",
+    "measured_rr_q": "1/2",
+    "measured_lru_full_evict_prob": "1/2",
+    "p99_reduction_static": "50.0%"
+  },
+  "theorem_1": {
+    "theorem": "Theorem 1 (Exact L_inf Optimality of Deficit-WF)",
+    "status": "VERIFIED",
+    "evidence_tag": "CERT-EXACT + ORACLE:opt",
+    "homogeneous_exact_oracle_cases": [
+      {
+        "N": 3,
+        "L": 160,
+        "cap": 320,
+        "chunk": 1,
+        "theo_cap": 80,
+        "oracle_linf": 80,
+        "wf_linf": 80,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 3,
+        "L": 160,
+        "cap": 320,
+        "chunk": 16,
+        "theo_cap": 80,
+        "oracle_linf": 80,
+        "wf_linf": 80,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 5,
+        "L": 160,
+        "cap": 640,
+        "chunk": 1,
+        "theo_cap": 40,
+        "oracle_linf": 40,
+        "wf_linf": 40,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 5,
+        "L": 160,
+        "cap": 640,
+        "chunk": 16,
+        "theo_cap": 48,
+        "oracle_linf": 48,
+        "wf_linf": 48,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 8,
+        "L": 160,
+        "cap": 1120,
+        "chunk": 1,
+        "theo_cap": 23,
+        "oracle_linf": 23,
+        "wf_linf": 23,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 8,
+        "L": 160,
+        "cap": 1120,
+        "chunk": 16,
+        "theo_cap": 32,
+        "oracle_linf": 32,
+        "wf_linf": 32,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 12,
+        "L": 160,
+        "cap": 1760,
+        "chunk": 1,
+        "theo_cap": 15,
+        "oracle_linf": 15,
+        "wf_linf": 15,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      },
+      {
+        "N": 12,
+        "L": 160,
+        "cap": 1760,
+        "chunk": 16,
+        "theo_cap": 16,
+        "oracle_linf": 16,
+        "wf_linf": 16,
+        "exact_cr": "1",
+        "oracle_status": "OPTIMAL"
+      }
+    ],
+    "heterogeneous_random_invariant_checked": 200,
+    "heterogeneous_oracle_cases": [
+      {
+        "case": "2-long-6-short",
+        "oracle_linf": 29,
+        "oracle_status": "OPTIMAL",
+        "wf_linf": 29,
+        "rr_linf": 68,
+        "lru_linf": 200,
+        "wf_cr": "1",
+        "rr_cr": "68/29",
+        "lru_cr": "200/29"
+      },
+      {
+        "case": "1-giant-5-tiny",
+        "oracle_linf": 16,
+        "oracle_status": "OPTIMAL",
+        "wf_linf": 16,
+        "rr_linf": 20,
+        "lru_linf": 80,
+        "wf_cr": "1",
+        "rr_cr": "5/4",
+        "lru_cr": "5"
+      },
+      {
+        "case": "geometric",
+        "oracle_linf": 35,
+        "oracle_status": "OPTIMAL",
+        "wf_linf": 35,
+        "rr_linf": 57,
+        "lru_linf": 100,
+        "wf_cr": "1",
+        "rr_cr": "57/35",
+        "lru_cr": "20/7"
+      }
+    ]
+  },
+  "theorem_2": {
+    "theorem": "Theorem 2 (Theta(n) Collapse of LRU and Stateless RR-Evict under Fast-Slow Mix)",
+    "status": "VERIFIED",
+    "evidence_tag": "CERT-EXACT",
+    "scaling_table": [
+      {
+        "N": 4,
+        "L": 1000,
+        "cap": 3000,
+        "rounds_R": 60,
+        "opt_linf_exact_lb": 334,
+        "wf_linf": 334,
+        "rr_linf": 1000,
+        "lru_linf": 1000,
+        "wf_cr": "1",
+        "rr_cr": "2.9940",
+        "rr_cr_exact": "500/167",
+        "lru_cr": "2.9940",
+        "lru_cr_exact": "500/167"
+      },
+      {
+        "N": 8,
+        "L": 1000,
+        "cap": 7000,
+        "rounds_R": 60,
+        "opt_linf_exact_lb": 143,
+        "wf_linf": 143,
+        "rr_linf": 1000,
+        "lru_linf": 1000,
+        "wf_cr": "1",
+        "rr_cr": "6.9930",
+        "rr_cr_exact": "1000/143",
+        "lru_cr": "6.9930",
+        "lru_cr_exact": "1000/143"
+      },
+      {
+        "N": 16,
+        "L": 1000,
+        "cap": 15000,
+        "rounds_R": 60,
+        "opt_linf_exact_lb": 67,
+        "wf_linf": 67,
+        "rr_linf": 1000,
+        "lru_linf": 1000,
+        "wf_cr": "1",
+        "rr_cr": "14.9254",
+        "rr_cr_exact": "1000/67",
+        "lru_cr": "14.9254",
+        "lru_cr_exact": "1000/67"
+      },
+      {
+        "N": 32,
+        "L": 1000,
+        "cap": 31000,
+        "rounds_R": 60,
+        "opt_linf_exact_lb": 33,
+        "wf_linf": 33,
+        "rr_linf": 1000,
+        "lru_linf": 1000,
+        "wf_cr": "1",
+        "rr_cr": "30.3030",
+        "rr_cr_exact": "1000/33",
+        "lru_cr": "30.3030",
+        "lru_cr_exact": "1000/33"
+      }
+    ]
+  },
+  "theorem_3": {
+    "theorem": "Theorem 3 (L_1 vs L_inf Pareto Impossibility & Sharp Phase Transition)",
+    "status": "VERIFIED",
+    "evidence_tag": "CERT-EXACT + ORACLE:opt",
+    "N": 8,
+    "L": 100,
+    "h_hot": 2,
+    "B_crit": 17,
+    "oracle_K10_check": {
+      "n_agents": 8,
+      "horizon_T": 26,
+      "chunk": 1,
+      "pin_last": true,
+      "opt_linf": 15,
+      "opt_linf_lp_bound": 14.285714,
+      "linf_status": "OPTIMAL",
+      "opt_l1": 100,
+      "l1_status": "OPTIMAL",
+      "evidence_tag": "ORACLE:opt"
+    },
+    "phase_transition_sweep": [
+      {
+        "B": 15,
+        "regime": "divergent_Omega(K)",
+        "linf_cr": "1.0000",
+        "l1_K20": 500,
+        "l1_K50": 1100,
+        "l1_K100": 2100,
+        "l1_cr_K100": "21"
+      },
+      {
+        "B": 16,
+        "regime": "divergent_Omega(K)",
+        "linf_cr": "1.0667",
+        "l1_K20": 280,
+        "l1_K50": 520,
+        "l1_K100": 920,
+        "l1_cr_K100": "46/5"
+      },
+      {
+        "B": 17,
+        "regime": "bounded_O(1)",
+        "linf_cr": "1.1333",
+        "l1_K20": 136,
+        "l1_K50": 136,
+        "l1_K100": 136,
+        "l1_cr_K100": "34/25"
+      },
+      {
+        "B": 18,
+        "regime": "bounded_O(1)",
+        "linf_cr": "1.2000",
+        "l1_K20": 144,
+        "l1_K50": 144,
+        "l1_K100": 144,
+        "l1_cr_K100": "36/25"
+      },
+      {
+        "B": 20,
+        "regime": "bounded_O(1)",
+        "linf_cr": "1.3333",
+        "l1_K20": 160,
+        "l1_K50": 160,
+        "l1_K100": 160,
+        "l1_cr_K100": "8/5"
+      },
+      {
+        "B": 25,
+        "regime": "bounded_O(1)",
+        "linf_cr": "1.6667",
+        "l1_K20": 200,
+        "l1_K50": 200,
+        "l1_K100": 200,
+        "l1_cr_K100": "2"
+      },
+      {
+        "B": 50,
+        "regime": "bounded_O(1)",
+        "linf_cr": "3.3333",
+        "l1_K20": 400,
+        "l1_K50": 400,
+        "l1_K100": 400,
+        "l1_cr_K100": "4"
+      },
+      {
+        "B": 100,
+        "regime": "bounded_O(1)",
+        "linf_cr": "6.6667",
+        "l1_K20": 800,
+        "l1_K50": 800,
+        "l1_K100": 800,
+        "l1_cr_K100": "8"
+      }
+    ]
+  }
+}

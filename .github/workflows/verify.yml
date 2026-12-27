@@ -1,0 +1,40 @@
+name: Verify TailPrefix-CR (CPU + Lean 4.14.0)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify SHA256 checksums (artifact integrity)
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Python dependencies
+        run: pip install numpy==2.1.3 scipy==1.15.2
+      - name: Run exact rational & MILP Oracle verification
+        run: python3 verify.py
+      - name: Run multi-seed synthetic stress test & negative controls
+        run: python3 sim.py
+      - name: Regenerate tables from records and verify zero-byte diff
+        run: |
+          python3 make_tables.py
+          git diff --exit-code tables/tables.tex tables/tables.md
+
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.14.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4 proofs with -DwarningAsError=true
+        working-directory: lean
+        run: |
+          lake build -- -DwarningAsError=true
+          lake env lean -DwarningAsError=true Audit.lean

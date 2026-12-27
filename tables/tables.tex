@@ -1,0 +1,71 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Fast-Slow Agent Mix ($L=1000$, $C=(n-1)L$, $R=60$ fast cycles) [\texttt{CERT-EXACT}]. Both Whole-Trajectory LRU and Stateless RR-Evict collapse to full eviction ($\Theta(n)$), while Deficit-WF matches the exact offline lower bound ($1\times$).}
+\label{tab:collapse}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $L$ & $\mathrm{OPT}_\infty$ & Deficit-WF & RR-Evict & LRU \\
+\midrule
+4 & 1000 & 334 & 334 (1$\times$) & 1000 (2.9940$\times$) & 1000 (2.9940$\times$) \\
+8 & 1000 & 143 & 143 (1$\times$) & 1000 (6.9930$\times$) & 1000 (6.9930$\times$) \\
+16 & 1000 & 67 & 67 (1$\times$) & 1000 (14.9254$\times$) & 1000 (14.9254$\times$) \\
+32 & 1000 & 33 & 33 (1$\times$) & 1000 (30.3030$\times$) & 1000 (30.3030$\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{$L_1$ vs.\ $L_\infty$ Pareto phase transition on Hot-2 Ping-Pong ($n=8$, $L=100$, $h=2$, $B_{\mathrm{crit}}=\lceil 100/6\rceil=17$) [\texttt{CERT-EXACT}, \texttt{ORACLE:opt}].}
+\label{tab:pareto}
+\begin{tabular}{rcrrrr}
+\toprule
+Cap $B$ & Regime & $L_\infty/\mathrm{OPT}_\infty$ & $L_1(K{=}20)$ & $L_1(K{=}50)$ & $L_1(K{=}100)$ \\
+\midrule
+15 & $\Omega(K)$ div. & 1.0000$\times$ & 500 & 1100 & 2100 \\
+16 & $\Omega(K)$ div. & 1.0667$\times$ & 280 & 520 & 920 \\
+17 & $O(1)$ const. & 1.1333$\times$ & 136 & 136 & 136 \\
+18 & $O(1)$ const. & 1.2000$\times$ & 144 & 144 & 144 \\
+20 & $O(1)$ const. & 1.3333$\times$ & 160 & 160 & 160 \\
+25 & $O(1)$ const. & 1.6667$\times$ & 200 & 200 & 200 \\
+50 & $O(1)$ const. & 3.3333$\times$ & 400 & 400 & 400 \\
+100 & $O(1)$ const. & 6.6667$\times$ & 800 & 800 & 800 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Synthetic Zipfian fast-slow analytical stress test ($n=32$, 1{,}500 turns, chunk $=64$, 70\% KV cap; mean and 95\% percentile bootstrap CI across 7 seeds) [\texttt{TRACE-SIM:uncalibrated}]. Ranking across all 4 policies is 100\% invariant over 15 non-proportional $\pm 30\%$ $(\alpha,\beta,\gamma)$ scans.}
+\label{tab:sim}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & P50 (tok) & P99 (tok, 95\% CI) & $L_1$ (tok) & P99 TTFT (ms, 95\% CI) \\
+\midrule
+LRU & 0 & 14,821 [14,254, 15,378] & 1.75M & 2,650.6 [2,540.5, 2,759.7] \\
+RR-Evict (stateless) & 238 & 11,503 [10,899, 12,171] & 1.93M & 2,015.2 [1,901.7, 2,141.5] \\
+Deficit-WF & 3,191 & 3,246 [3,081, 3,447] & 4.12M & 547.0 [519.4, 580.8] \\
+Capped-LRU ($B{=}4672$) & 0 & 4,672 [4,672, 4,672] & 2.22M & 788.7 [788.7, 788.7] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Negative Control 2: Hot-2 ping-pong ($K=200$, $n=8$, $L=4096$, chunk $=64$, $B_{\mathrm{crit}}=704$) [\texttt{TRACE-SIM:uncalibrated}]. Exposes Deficit-WF $L_1$ blowup and Capped-LRU recovery.}
+\label{tab:nc2}
+\begin{tabular}{lrrr}
+\toprule
+Policy & P99 (tok) & Max (tok) & $L_1$ (tok) \\
+\midrule
+LRU & 4,096 & 4,096 & 32,768 \\
+RR-Evict (stateless) & 828 & 1,408 & 7,488 \\
+Deficit-WF & 640 & 640 & 234,240 \\
+capped\_lru(B=704) & 704 & 704 & 5,632 \\
+\bottomrule
+\end{tabular}
+\end{table}

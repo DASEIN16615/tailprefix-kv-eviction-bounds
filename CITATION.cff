@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Tight Minimax Competitive Analysis and L1--Linf Pareto Phase Transition for Multi-Turn Agentic KV-Prefix Cache Eviction"
+message: "If you use this Lean 4 formalization, verifier, synthetic stress test, or manuscript, please cite it as below."
+type: software
+version: "1.0.2"
+date-released: "2026-12-27"
+license: MIT
+authors:
+  - family-names: Liu
+    given-names: Chengyuan
+    affiliation: "Capital Normal University, Beijing, China"
+repository-code: "https://github.com/DASEIN16615/tailprefix-kv-eviction-bounds"
+keywords:
+  - kv cache
+  - prefix caching
+  - llm serving
+  - online algorithms
+  - competitive analysis
+  - lean 4
+  - formal verification

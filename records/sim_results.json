@@ -1,0 +1,689 @@
+{
+  "metadata": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "seeds": [
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20270101
+    ],
+    "bootstrap_resamples": 2000,
+    "date": "2026-12-27",
+    "evidence_tag": "TRACE-SIM:uncalibrated",
+    "cost_model_sources": "Synthetic Zipfian analytical stress test; BASE_COST_PARAMS scaled from [LIT: arXiv:2609.20957v1]; no GPU calibration or real cluster trace replay"
+  },
+  "main_heavy_tail_fast_slow_multiseed": {
+    "N": 32,
+    "turns": 1500,
+    "chunk_tokens": 64,
+    "B_hybrid_tokens": 4672,
+    "summary_95ci": [
+      {
+        "policy": "lru",
+        "n_seeds": 7,
+        "p50_uncached": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "p99_uncached": {
+          "mean": 14820.71,
+          "ci95_low": 14254.0,
+          "ci95_high": 15378.43
+        },
+        "max_uncached": {
+          "mean": 15917.71,
+          "ci95_low": 15734.86,
+          "ci95_high": 16118.86
+        },
+        "total_uncached_l1": {
+          "mean": 1746998.86,
+          "ci95_low": 1619739.43,
+          "ci95_high": 1901663.54
+        },
+        "p99_ttft_ms": {
+          "mean": 2650.61,
+          "ci95_low": 2540.48,
+          "ci95_high": 2759.7
+        }
+      },
+      {
+        "policy": "rr_stateless",
+        "n_seeds": 7,
+        "p50_uncached": {
+          "mean": 237.71,
+          "ci95_low": 210.29,
+          "ci95_high": 274.29
+        },
+        "p99_uncached": {
+          "mean": 11502.57,
+          "ci95_low": 10899.0,
+          "ci95_high": 12170.79
+        },
+        "max_uncached": {
+          "mean": 15341.71,
+          "ci95_low": 14628.57,
+          "ci95_high": 15981.71
+        },
+        "total_uncached_l1": {
+          "mean": 1932662.86,
+          "ci95_low": 1802525.94,
+          "ci95_high": 2104144.46
+        },
+        "p99_ttft_ms": {
+          "mean": 2015.25,
+          "ci95_low": 1901.65,
+          "ci95_high": 2141.46
+        }
+      },
+      {
+        "policy": "deficit_wf",
+        "n_seeds": 7,
+        "p50_uncached": {
+          "mean": 3190.86,
+          "ci95_low": 3026.29,
+          "ci95_high": 3382.86
+        },
+        "p99_uncached": {
+          "mean": 3245.71,
+          "ci95_low": 3081.14,
+          "ci95_high": 3446.86
+        },
+        "max_uncached": {
+          "mean": 3245.71,
+          "ci95_low": 3081.14,
+          "ci95_high": 3446.86
+        },
+        "total_uncached_l1": {
+          "mean": 4123712.0,
+          "ci95_low": 3890843.43,
+          "ci95_high": 4389595.43
+        },
+        "p99_ttft_ms": {
+          "mean": 547.03,
+          "ci95_low": 519.38,
+          "ci95_high": 580.8
+        }
+      },
+      {
+        "policy": "capped_lru(B=4672)",
+        "n_seeds": 7,
+        "p50_uncached": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "p99_uncached": {
+          "mean": 4672.0,
+          "ci95_low": 4672.0,
+          "ci95_high": 4672.0
+        },
+        "max_uncached": {
+          "mean": 4672.0,
+          "ci95_low": 4672.0,
+          "ci95_high": 4672.0
+        },
+        "total_uncached_l1": {
+          "mean": 2223515.43,
+          "ci95_low": 1996461.26,
+          "ci95_high": 2511974.86
+        },
+        "p99_ttft_ms": {
+          "mean": 788.71,
+          "ci95_low": 788.71,
+          "ci95_high": 788.71
+        }
+      }
+    ],
+    "seed0_results": [
+      {
+        "policy": "lru",
+        "turns": 1500,
+        "p50_uncached": 0,
+        "p90_uncached": 5312,
+        "p99_uncached": 14528,
+        "max_uncached": 15616,
+        "total_uncached_l1": 1733632,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 2592.76,
+        "max_ttft_ms": 2806.19,
+        "seed": 20261226
+      },
+      {
+        "policy": "rr_stateless",
+        "turns": 1500,
+        "p50_uncached": 256,
+        "p90_uncached": 4288,
+        "p99_uncached": 11328,
+        "max_uncached": 14528,
+        "total_uncached_l1": 2008128,
+        "p50_ttft_ms": 56.04,
+        "p99_ttft_ms": 1981.47,
+        "max_ttft_ms": 2592.76,
+        "seed": 20261226
+      },
+      {
+        "policy": "deficit_wf",
+        "turns": 1500,
+        "p50_uncached": 3136,
+        "p90_uncached": 3136,
+        "p99_uncached": 3136,
+        "max_uncached": 3136,
+        "total_uncached_l1": 4100288,
+        "p50_ttft_ms": 528.56,
+        "p99_ttft_ms": 528.56,
+        "max_ttft_ms": 528.56,
+        "seed": 20261226
+      },
+      {
+        "policy": "capped_lru(B=4672)",
+        "turns": 1500,
+        "p50_uncached": 0,
+        "p90_uncached": 4672,
+        "p99_uncached": 4672,
+        "max_uncached": 4672,
+        "total_uncached_l1": 2168640,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 788.71,
+        "max_ttft_ms": 788.71,
+        "seed": 20261226
+      }
+    ]
+  },
+  "shared_prefix_radix_tree": {
+    "shared_prefix_tokens": 2048,
+    "results": [
+      {
+        "policy": "lru",
+        "turns": 1500,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 11332,
+        "max_uncached": 13568,
+        "total_uncached_l1": 677120,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 1982.31,
+        "max_ttft_ms": 2406.79
+      },
+      {
+        "policy": "rr_stateless",
+        "turns": 1500,
+        "p50_uncached": 0,
+        "p90_uncached": 1158,
+        "p99_uncached": 4800,
+        "max_uncached": 11328,
+        "total_uncached_l1": 616960,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 810.65,
+        "max_ttft_ms": 1981.47
+      },
+      {
+        "policy": "deficit_wf",
+        "turns": 1500,
+        "p50_uncached": 1088,
+        "p90_uncached": 1088,
+        "p99_uncached": 1088,
+        "max_uncached": 1088,
+        "total_uncached_l1": 1411328,
+        "p50_ttft_ms": 190.5,
+        "p99_ttft_ms": 190.5,
+        "max_ttft_ms": 190.5
+      },
+      {
+        "policy": "capped_lru(B=4672)",
+        "turns": 1500,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 4672,
+        "max_uncached": 4672,
+        "total_uncached_l1": 595136,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 788.71,
+        "max_ttft_ms": 788.71
+      }
+    ]
+  },
+  "negative_control_1_capacity_collapse": {
+    "description": "C = L_max (zero idle headroom); all policies degenerate identically.",
+    "all_collapsed_to_L": true,
+    "results": [
+      {
+        "policy": "lru",
+        "turns": 160,
+        "p50_uncached": 4096,
+        "p90_uncached": 4096,
+        "p99_uncached": 4096,
+        "max_uncached": 4096,
+        "total_uncached_l1": 655360,
+        "p50_ttft_ms": 690.49,
+        "p99_ttft_ms": 690.49,
+        "max_ttft_ms": 690.49
+      },
+      {
+        "policy": "rr_stateless",
+        "turns": 160,
+        "p50_uncached": 4096,
+        "p90_uncached": 4096,
+        "p99_uncached": 4096,
+        "max_uncached": 4096,
+        "total_uncached_l1": 654848,
+        "p50_ttft_ms": 690.49,
+        "p99_ttft_ms": 690.49,
+        "max_ttft_ms": 690.49
+      },
+      {
+        "policy": "deficit_wf",
+        "turns": 160,
+        "p50_uncached": 4096,
+        "p90_uncached": 4096,
+        "p99_uncached": 4096,
+        "max_uncached": 4096,
+        "total_uncached_l1": 654848,
+        "p50_ttft_ms": 690.49,
+        "p99_ttft_ms": 690.49,
+        "max_ttft_ms": 690.49
+      }
+    ]
+  },
+  "negative_control_2_hot_subset_l1_regression": {
+    "description": "Hot-2 ping-pong x200 + 6 cold agents; exposes Deficit-WF L_1 regression and Capped-LRU(B_crit=704) recovery.",
+    "results": [
+      {
+        "policy": "lru",
+        "turns": 406,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 4096,
+        "max_uncached": 4096,
+        "total_uncached_l1": 32768,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 690.49,
+        "max_ttft_ms": 690.49
+      },
+      {
+        "policy": "rr_stateless",
+        "turns": 406,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 828,
+        "max_uncached": 1408,
+        "total_uncached_l1": 7488,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 148.43,
+        "max_ttft_ms": 242.66
+      },
+      {
+        "policy": "deficit_wf",
+        "turns": 406,
+        "p50_uncached": 576,
+        "p90_uncached": 576,
+        "p99_uncached": 640,
+        "max_uncached": 640,
+        "total_uncached_l1": 234240,
+        "p50_ttft_ms": 107.56,
+        "p99_ttft_ms": 117.89,
+        "max_ttft_ms": 117.89
+      },
+      {
+        "policy": "capped_lru(B=704)",
+        "turns": 406,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 704,
+        "max_uncached": 704,
+        "total_uncached_l1": 5632,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 128.23,
+        "max_ttft_ms": 128.23
+      }
+    ]
+  },
+  "negative_control_3_low_pressure_quantile_caveat": {
+    "description": "95% cache capacity (q=5%); confirms LRU P50=0 while Deficit-WF/RR-Evict spread tiny deficits.",
+    "results": [
+      {
+        "policy": "lru",
+        "turns": 1000,
+        "p50_uncached": 0,
+        "p90_uncached": 0,
+        "p99_uncached": 4096,
+        "max_uncached": 4096,
+        "total_uncached_l1": 180224,
+        "p50_ttft_ms": 15.0,
+        "p99_ttft_ms": 690.49,
+        "max_ttft_ms": 690.49
+      },
+      {
+        "policy": "rr_stateless",
+        "turns": 1000,
+        "p50_uncached": 64,
+        "p90_uncached": 576,
+        "p99_uncached": 1859,
+        "max_uncached": 3392,
+        "total_uncached_l1": 197568,
+        "p50_ttft_ms": 25.24,
+        "p99_ttft_ms": 316.62,
+        "max_ttft_ms": 571.53
+      },
+      {
+        "policy": "deficit_wf",
+        "turns": 1000,
+        "p50_uncached": 192,
+        "p90_uncached": 256,
+        "p99_uncached": 256,
+        "max_uncached": 256,
+        "total_uncached_l1": 203904,
+        "p50_ttft_ms": 45.76,
+        "p99_ttft_ms": 56.04,
+        "max_ttft_ms": 56.04
+      }
+    ]
+  },
+  "sensitivity_scan_nonproportional_pm30_pct": {
+    "n_configs": 15,
+    "policies_checked": [
+      "lru",
+      "rr_stateless",
+      "deficit_wf",
+      "capped_lru(B=4672)"
+    ],
+    "ranking_invariant_across_all_15_configs": true,
+    "invariant_order": [
+      "deficit_wf",
+      "capped_lru(B=4672)",
+      "rr_stateless",
+      "lru"
+    ],
+    "scans": [
+      {
+        "multipliers": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "gamma": 1.0
+        },
+        "p99_ttft_ms": {
+          "lru": 2592.76,
+          "rr_stateless": 1981.47,
+          "deficit_wf": 528.56,
+          "capped_lru(B=4672)": 788.71
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 0.7,
+          "beta": 1.0,
+          "gamma": 1.0
+        },
+        "p99_ttft_ms": {
+          "lru": 2588.26,
+          "rr_stateless": 1976.97,
+          "deficit_wf": 524.06,
+          "capped_lru(B=4672)": 784.21
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.3,
+          "beta": 1.0,
+          "gamma": 1.0
+        },
+        "p99_ttft_ms": {
+          "lru": 2597.26,
+          "rr_stateless": 1985.97,
+          "deficit_wf": 533.06,
+          "capped_lru(B=4672)": 793.21
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.0,
+          "beta": 0.7,
+          "gamma": 1.0
+        },
+        "p99_ttft_ms": {
+          "lru": 1895.41,
+          "rr_stateless": 1437.72,
+          "deficit_wf": 378.03,
+          "capped_lru(B=4672)": 564.46
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.0,
+          "beta": 1.3,
+          "gamma": 1.0
+        },
+        "p99_ttft_ms": {
+          "lru": 3290.1,
+          "rr_stateless": 2525.21,
+          "deficit_wf": 679.09,
+          "capped_lru(B=4672)": 1012.97
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "gamma": 0.7
+        },
+        "p99_ttft_ms": {
+          "lru": 2516.77,
+          "rr_stateless": 1935.27,
+          "deficit_wf": 525.02,
+          "capped_lru(B=4672)": 780.86
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "gamma": 1.3
+        },
+        "p99_ttft_ms": {
+          "lru": 2668.74,
+          "rr_stateless": 2027.66,
+          "deficit_wf": 532.1,
+          "capped_lru(B=4672)": 796.57
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 0.7,
+          "beta": 0.7,
+          "gamma": 0.7
+        },
+        "p99_ttft_ms": {
+          "lru": 1814.93,
+          "rr_stateless": 1387.03,
+          "deficit_wf": 369.99,
+          "capped_lru(B=4672)": 552.1
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 0.7,
+          "beta": 0.7,
+          "gamma": 1.3
+        },
+        "p99_ttft_ms": {
+          "lru": 1966.89,
+          "rr_stateless": 1479.42,
+          "deficit_wf": 377.07,
+          "capped_lru(B=4672)": 567.82
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 0.7,
+          "beta": 1.3,
+          "gamma": 0.7
+        },
+        "p99_ttft_ms": {
+          "lru": 3209.62,
+          "rr_stateless": 2474.52,
+          "deficit_wf": 671.05,
+          "capped_lru(B=4672)": 1000.61
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 0.7,
+          "beta": 1.3,
+          "gamma": 1.3
+        },
+        "p99_ttft_ms": {
+          "lru": 3361.58,
+          "rr_stateless": 2566.91,
+          "deficit_wf": 678.13,
+          "capped_lru(B=4672)": 1016.33
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.3,
+          "beta": 0.7,
+          "gamma": 0.7
+        },
+        "p99_ttft_ms": {
+          "lru": 1823.93,
+          "rr_stateless": 1396.03,
+          "deficit_wf": 378.99,
+          "capped_lru(B=4672)": 561.1
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.3,
+          "beta": 0.7,
+          "gamma": 1.3
+        },
+        "p99_ttft_ms": {
+          "lru": 1975.89,
+          "rr_stateless": 1488.42,
+          "deficit_wf": 386.07,
+          "capped_lru(B=4672)": 576.82
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.3,
+          "beta": 1.3,
+          "gamma": 0.7
+        },
+        "p99_ttft_ms": {
+          "lru": 3218.62,
+          "rr_stateless": 2483.52,
+          "deficit_wf": 680.05,
+          "capped_lru(B=4672)": 1009.61
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      },
+      {
+        "multipliers": {
+          "alpha": 1.3,
+          "beta": 1.3,
+          "gamma": 1.3
+        },
+        "p99_ttft_ms": {
+          "lru": 3370.58,
+          "rr_stateless": 2575.91,
+          "deficit_wf": 687.13,
+          "capped_lru(B=4672)": 1025.33
+        },
+        "ranking_best_to_worst": [
+          "deficit_wf",
+          "capped_lru(B=4672)",
+          "rr_stateless",
+          "lru"
+        ]
+      }
+    ]
+  }
+}
